@@ -1,0 +1,17 @@
+# 忽略原始数据文件夹
+seg_train/
+seg_test/
+seg_pred/
+
+# 忽略我们自己抽样的图片文件夹
+my_dataset/
+
+# 忽略生成的数据文件
+*.npy
+
+# 忽略 PyCharm 的个人配置文件
+.idea/
+
+# 忽略 Python 编译缓存
+__pycache__/
+*.pyc
