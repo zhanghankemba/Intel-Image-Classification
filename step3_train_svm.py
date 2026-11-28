@@ -4,6 +4,8 @@ import seaborn as sns
 from sklearn.model_selection import train_test_split
 from sklearn.svm import SVC
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+import pandas as pd
+
 
 # 解决 matplotlib 画图中文乱码问题（针对 Windows/Mac）
 plt.rcParams['font.sans-serif'] = ['SimHei', 'Arial Unicode MS'] # 优先用黑体
