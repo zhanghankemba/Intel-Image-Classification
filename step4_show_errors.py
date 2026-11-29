@@ -6,9 +6,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.svm import SVC
 
 # 1. 重新加载你的特征和标签
-X = np.load("X_scaled.npy")
-y = np.load("y_labels.npy", allow_pickle=True)
-
+X = np.load(os.path.join("result", "X_scaled.npy"))
+y = np.load(os.path.join("result", "y_labels.npy"), allow_pickle=True)
 # 2. 收集所有图片的路径（与提取特征时的顺序保持一致）
 data_dir = "My_dataset"
 image_paths = []
@@ -63,5 +62,5 @@ for cls in classes:
             plot_idx += 1
 
 plt.tight_layout()
-plt.savefig("misclassified_samples.png", dpi=300)  # 保存为高清图供报告使用
+plt.savefig(os.path.join("result", "misclassified_samples.png"), dpi=300) # 保存为高清图供报告使用
 plt.show()

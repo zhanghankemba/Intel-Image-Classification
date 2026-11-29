@@ -1,3 +1,4 @@
+import os
 import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
@@ -5,8 +6,8 @@ from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score, classification_report
 
 # ================= 1. 加载特征 =================
-X = np.load("X_cnn.npy")
-y = np.load("y_cnn_labels.npy", allow_pickle=True)
+X = np.load(os.path.join("result", "X_cnn.npy"))
+y = np.load(os.path.join("result", "y_cnn_labels.npy"), allow_pickle=True)
 
 print(f"CNN 特征维度: {X.shape}")
 

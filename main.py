@@ -1,33 +1,55 @@
 import os
-import random
-import shutil
+import subprocess
+import sys
+import time
 
-# 设定你的原始数据路径和新数据路径
-original_dir = r"G:\workbuddy\project\图像作业\Date\seg_train\seg_train"  # 解压后的原始路径
-new_dir = "My_dataset"  # 你自己建立的新文件夹
-samples_per_class = 150  # 每类抽 150 张
+# 获取当前 main.py 所在的根目录
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-if not os.path.exists(new_dir):
-    os.makedirs(new_dir)
 
-# 遍历每个类别文件夹
-for category in os.listdir(original_dir):
-    cat_path = os.path.join(original_dir, category)
-    if not os.path.isdir(cat_path):
-        continue
+def run_step(step_name, script_name):
+    """
+    执行单个步骤的辅助函数
+    """
+    print(f"\n" + "=" * 50)
+    print(f"🚀 开始执行：{step_name} ({script_name})")
+    print("=" * 50)
 
-    # 获取所有图片文件
-    images = [f for f in os.listdir(cat_path) if f.endswith(('.jpg', '.png'))]
+    script_path = os.path.join(BASE_DIR, script_name)
 
-    # 随机抽样
-    random.seed(42)  # 固定随机种子
-    sampled_images = random.sample(images, min(samples_per_class, len(images)))
+    # 检查文件是否存在
+    if not os.path.exists(script_path):
+        print(f"❌ 错误：找不到脚本文件 {script_name}！请检查文件名是否拼写正确。")
+        sys.exit(1)  # 停止运行
 
-    # 创建新目录并复制
-    new_cat_path = os.path.join(new_dir, category)
-    if not os.path.exists(new_cat_path):
-        os.makedirs(new_cat_path)
+    start_time = time.time()
 
-    for img in sampled_images:
-        shutil.copy(os.path.join(cat_path, img), os.path.join(new_cat_path, img))
-    print(f"{category}: 抽取了 {len(sampled_images)} 张")
+    # 使用 sys.executable 确保使用当前环境的 Python 运行
+    result = subprocess.run([sys.executable, script_path], cwd=BASE_DIR)
+
+    # 判断是否执行成功 (returncode 为 0 代表成功)
+    if result.returncode == 0:
+        cost_time = time.time() - start_time
+        print(f"✅ {step_name} 执行完毕！耗时：{cost_time:.2f} 秒")
+    else:
+        print(f"❌ {step_name} 执行失败！请往上翻查看报错信息。")
+        print("🛑 程序已中断，后续步骤不再执行。")
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    print("🎬 开始运行项目完整流水线...")
+    total_start = time.time()
+
+    # 按照你的文件名，依次执行
+    run_step("第一步：数据抽样", "step1_sample_data.py")
+    run_step("第二步：手工特征提取", "step2_extract_features.py")
+    run_step("第三步：手工特征 SVM 训练与混淆矩阵", "step3_train_svm.py")
+    run_step("第四步：错分样本可视化", "step4_show_errors.py")
+
+    # --- 深度特征对比模块 ---
+    run_step("第五步：CNN特征提取与SVM训练", "step5_cnn_svm.py")
+    run_step("第六步：手工特征与深度特征结果综合比较", "step6.py")
+
+    total_time = time.time() - total_start
+    print(f"\n🎉 恭喜！整个项目流水线全部执行成功！总耗时：{total_time / 60:.2f} 分钟。")

@@ -86,6 +86,7 @@ if __name__ == "__main__":
     X_scaled = scaler.fit_transform(X)
 
     # 保存为 .npy 文件，这样训练 SVM 时不用重新提取一遍
-    np.save("X_scaled.npy", X_scaled)
-    np.save("y_labels.npy", y)
+    np.save(os.path.join("result", "X_scaled.npy"), X_scaled)
+    np.save(os.path.join("result", "y_labels.npy"), y)
+
     print("特征已标准化并保存为 X_scaled.npy 和 y_labels.npy 文件！")

@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -13,8 +14,8 @@ plt.rcParams['axes.unicode_minus'] = False
 
 # ================= 1. 加载特征数据 =================
 print("正在加载特征数据...")
-X = np.load("X_scaled.npy")
-y = np.load("y_labels.npy", allow_pickle=True) # 允许加载字符串标签
+X = np.load(os.path.join("result", "X_scaled.npy"))
+y = np.load(os.path.join("result", "y_labels.npy"), allow_pickle=True)
 
 print(f"数据加载成功！总样本数: {X.shape[0]}, 特征维度: {X.shape[1]}")
 
@@ -56,3 +57,4 @@ plt.ylabel('真实类别 (True)')
 plt.title('Intel 场景分类混淆矩阵 (SVM)')
 plt.tight_layout()
 plt.show()
+plt.savefig(os.path.join("result", "confusion_matrix.png"), dpi=300)

@@ -58,5 +58,5 @@ y_cnn_labels = np.array([class_names[i] for i in y_cnn], dtype=object)
 print(f"CNN 特征提取完成！形状: {X_cnn.shape}")
 
 # 保存特征，方便后续直接跑 SVM
-np.save("X_cnn.npy", X_cnn)
-np.save("y_cnn_labels.npy", y_cnn_labels)
+np.save(os.path.join("result", "X_cnn.npy"), X_cnn)
+np.save(os.path.join("result", "y_cnn_labels.npy"), y_cnn_labels)
