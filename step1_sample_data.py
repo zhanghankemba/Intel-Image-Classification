@@ -2,9 +2,9 @@ import os
 import random
 import shutil
 
-# 设定你的原始数据路径和新数据路径
-original_dir = "dowload_Date\seg_pred\seg_pred"  # 解压后的原始路径
-new_dir = "My_dataset"  # 你自己建立的新文件夹
+# 设定原始数据路径和新数据路径
+original_dir = "download_Date\seg_pred\seg_pred"  # 解压后的原始路径
+new_dir = "My_dataset"
 samples_per_class = 150  # 每类抽 150 张
 
 if not os.path.exists(new_dir):

@@ -3,7 +3,7 @@ import random
 import cv2
 import matplotlib.pyplot as plt
 
-# 你的新数据集路径
+
 data_dir = "My_dataset"
 
 # 收集所有图片的路径和类别
